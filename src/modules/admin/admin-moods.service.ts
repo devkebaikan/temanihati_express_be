@@ -4,7 +4,7 @@ import { prisma } from "../../config/prisma";
 import { AppError } from "../../middlewares/error.middleware";
 
 export const moodQuoteSchema = z.object({
-  mood: z.nativeEnum(KabarHatiMood),
+  mood: z.enum(["HAPPY", "SAD", "ANXIOUS", "ANGRY", "TIRED"]),
   motivationText: z
     .string()
     .trim()

@@ -1,4 +1,4 @@
-import { AmalanCategory, Gender, KabarHatiMood } from "@prisma/client";
+import { AmalanCategory, Gender } from "@prisma/client";
 import { z } from "zod";
 
 const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
@@ -32,7 +32,7 @@ export const haidDateSchema = z.object({
 
 export const kabarHatiSchema = z.object({
   date: z.string().regex(dateRegex, "Format tanggal harus YYYY-MM-DD"),
-  mood: z.nativeEnum(KabarHatiMood),
+  mood: z.enum(["HAPPY", "SAD", "ANXIOUS", "ANGRY", "TIRED"]),
   source: z.enum(["dashboard", "light-journey"]).optional().default("dashboard"),
 });
 
