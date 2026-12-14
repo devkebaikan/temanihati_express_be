@@ -27,8 +27,8 @@ jobs:
           ssh -p "$VPS_PORT" -i ~/.ssh/id_rsa "$VPS_USER@$VPS_HOST" << 'EOF'
             set -euo pipefail
 
-            cd /var/www/temanihati/be-new
-            git config --global --add safe.directory /var/www/temanihati/be-new
+            cd /var/www/temanhati/be-new
+            git config --global --add safe.directory /var/www/temanhati/be-new
             git pull
             npm ci
             npx prisma generate
